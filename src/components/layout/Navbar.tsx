@@ -1,15 +1,25 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { navLinks, site } from "@/content/site";
+import { locations, navLinks, site, specialties } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Sub-pages shown in the header dropdowns and the mobile menu. */
+const SUBMENUS: Record<string, { href: string; label: string; hint?: string }[]> = {
+  "/treatments": specialties.map((s) => ({ href: `/treatments/${s.slug}`, label: s.title, hint: s.kicker })),
+  "/locations": locations.map((l) => ({
+    href: `/locations/${l.slug}`,
+    label: l.town,
+    hint: l.sessions.map((x) => x.days.join(", ")).join(" · "),
+  })),
+};
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -71,28 +81,64 @@ export function Navbar() {
               <Logo />
             </Link>
 
-            <ul className="hidden items-center gap-1 lg:flex">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={isActive(link.href) ? "page" : undefined}
-                    className={cn(
-                      "relative rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors",
-                      isActive(link.href) ? "text-ink" : "text-muted hover:text-ink",
+            <ul className="hidden items-center gap-0.5 md:flex lg:gap-1">
+              {navLinks.map((link) => {
+                const sub = SUBMENUS[link.href];
+                return (
+                  <li key={link.href} className="group relative">
+                    <Link
+                      href={link.href}
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                      aria-haspopup={sub ? "true" : undefined}
+                      className={cn(
+                        "relative inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-[0.9rem] font-medium transition-colors lg:px-4 lg:text-[0.92rem]",
+                        isActive(link.href) ? "text-ink" : "text-muted hover:text-ink",
+                      )}
+                    >
+                      {link.label}
+                      {sub && (
+                        <ChevronDown
+                          className="size-3.5 opacity-60 transition-transform duration-300 group-focus-within:rotate-180 group-hover:rotate-180"
+                          aria-hidden
+                        />
+                      )}
+                      {isActive(link.href) && (
+                        <motion.span
+                          layoutId="nav-active"
+                          className="absolute inset-x-3 -bottom-0.5 h-px bg-brass lg:inset-x-4"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                    </Link>
+                    {sub && (
+                      <div className="invisible absolute top-full left-1/2 w-72 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                        <ul className="overflow-hidden rounded-2xl border border-ink/10 bg-paper p-2 shadow-lift">
+                          {sub.map((item) => (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                aria-current={pathname === item.href ? "page" : undefined}
+                                className={cn(
+                                  "block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-bone",
+                                  pathname === item.href && "bg-bone",
+                                )}
+                              >
+                                <span className="block text-[0.92rem] font-semibold text-ink">{item.label}</span>
+                                {item.hint && <span className="block text-[0.75rem] text-muted">{item.hint}</span>}
+                              </Link>
+                            </li>
+                          ))}
+                          <li className="mt-1 border-t border-ink/10 pt-1">
+                            <Link href={link.href} className="block rounded-xl px-3.5 py-2 text-[0.82rem] font-semibold text-pine hover:bg-bone">
+                              View all {link.label.toLowerCase()} →
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
                     )}
-                  >
-                    {link.label}
-                    {isActive(link.href) && (
-                      <motion.span
-                        layoutId="nav-active"
-                        className="absolute inset-x-4 -bottom-0.5 h-px bg-brass"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
-                    )}
-                  </Link>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="flex items-center gap-2">
@@ -105,7 +151,7 @@ export function Navbar() {
               </a>
               <Link
                 href="/contact"
-                className="group hidden h-11 items-center gap-2 rounded-full bg-ink pr-2 pl-5 text-[0.9rem] font-semibold text-bone transition-colors duration-300 hover:bg-pine sm:inline-flex"
+                className="group hidden h-11 items-center gap-2 rounded-full bg-ink pr-2 pl-5 text-[0.9rem] font-semibold text-bone transition-colors duration-300 hover:bg-pine sm:inline-flex md:hidden lg:inline-flex"
               >
                 Book Appointment
                 <span className="grid size-7 place-items-center rounded-full bg-bone/10 transition-transform duration-300 group-hover:rotate-45">
@@ -118,7 +164,7 @@ export function Navbar() {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="grid size-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-white/60 lg:hidden"
+                className="grid size-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-white/60 md:hidden"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
@@ -148,9 +194,9 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-bone lg:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-bone md:hidden"
           >
-            <div className="container-page flex h-full flex-col pt-28 pb-10">
+            <div className="container-page flex min-h-full flex-col pt-28 pb-10">
               <motion.ul
                 initial="hidden"
                 animate="show"
@@ -177,6 +223,23 @@ export function Navbar() {
                         0{i + 1}
                       </span>
                     </Link>
+                    {SUBMENUS[link.href] && (
+                      <div className="-mt-1 flex flex-wrap gap-2 pb-4">
+                        {SUBMENUS[link.href].map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            className={cn(
+                              "rounded-full border px-3 py-1.5 text-[0.82rem] font-semibold",
+                              pathname === item.href ? "border-ink bg-ink text-bone" : "border-ink/15 text-ink",
+                            )}
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </motion.li>
                 ))}
               </motion.ul>
