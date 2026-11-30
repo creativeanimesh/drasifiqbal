@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { markDataUri } from "@/lib/brand-svg";
 
 export const alt = "Dr. Asif Iqbal — Consultant Orthopaedic Surgeon, Malda";
 export const size = { width: 1200, height: 630 };
@@ -15,18 +16,7 @@ export default async function TwitterImage() {
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#f6f2eb", fontFamily: "Georgia, serif" }}>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 56px 56px 72px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <svg width="56" height="56" viewBox="0 0 48 48">
-              <rect width="48" height="48" rx="11" fill="#0e1b2b" />
-              <g transform="translate(4.2 4.2) scale(0.82)"><g transform="translate(1.2 0)">
-            <g stroke="#f6f2eb" fill="none" strokeLinecap="round" strokeWidth="3.6">
-              <path d="M10 41 L27 7" />
-              <path d="M34 7 V20.5" />
-              <path d="M34 34.5 V41" />
-              <path d="M17.6 27.5 H27.6" strokeWidth="2.4" />
-            </g>
-            <circle cx="34" cy="27.5" r="3.6" fill="#c9a06a" />
-          </g></g>
-            </svg>
+            <img src={markDataUri("#0e1b2b", "#b3884f")} width={60} height={60} alt="" />
             <div style={{ fontSize: 18, letterSpacing: 4, color: "#1e5b57", fontFamily: "sans-serif", fontWeight: 700 }}>
               DRASIFIQBAL.IN
             </div>

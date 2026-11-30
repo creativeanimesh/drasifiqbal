@@ -1,38 +1,50 @@
+import { useId } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * The "A·I" monogram.
- * - A slanted stroke with its crossbar forms the "A"; the upright is the "I".
- * - The "I" is two bone segments articulating at a brass node — the joint,
- *   the heart of orthopaedics. The crossbar reaches toward it: care meeting motion.
+ * Concept A — "The Joint Line".
+ * A bold A divided by one curved gap (the surface where two bones meet in a joint),
+ * with a gold kneecap dot resting in the joint. Drawn on a 100×100 grid.
  */
+export const MARK_PATHS = {
+  outer: "M40.5 7 H59.5 L95 93 H5 Z",
+  counter: "M50 25 L28 93 H72 Z",
+  band: "M0 69 Q50 45 100 69 L100 86 Q50 63 0 86 Z",
+  joint: "M0 69 Q50 45 100 69",
+  dot: { cx: 50, cy: 50.5, r: 6.4, ring: 9.2 },
+};
+
 export function LogoMark({
   className,
-  title = "Dr. Asif Iqbal monogram",
+  title = "Dr. Asif Iqbal logo",
   accent = "var(--color-brass)",
 }: {
   className?: string;
   title?: string;
   accent?: string;
 }) {
+  const id = useId().replace(/:/g, "");
+  const { outer, counter, band, joint, dot } = MARK_PATHS;
   return (
     <svg
-      viewBox="0 0 48 48"
-      fill="none"
+      viewBox="0 0 100 100"
       xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label={title}
+      role={title ? "img" : undefined}
+      aria-label={title || undefined}
+      aria-hidden={title ? undefined : true}
       className={className}
     >
-      <g transform="translate(1.2 0)">
-        <g stroke="currentColor" strokeWidth={3.6} strokeLinecap="round">
-          <path d="M10 41 L27 7" />
-          <path d="M34 7 V20.5" />
-          <path d="M34 34.5 V41" />
-          <path d="M17.6 27.5 H27.6" strokeWidth={2.4} />
-        </g>
-        <circle cx="34" cy="27.5" r="3.6" fill={accent} />
-      </g>
+      <defs>
+        <mask id={`m${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect width="100" height="100" fill="#fff" />
+          <path d={counter} fill="#000" />
+          <path d={band} fill="#fff" />
+          <path d={joint} fill="none" stroke="#000" strokeWidth={3.8} />
+          <circle cx={dot.cx} cy={dot.cy} r={dot.ring} fill="#000" />
+        </mask>
+      </defs>
+      <path d={outer} fill="currentColor" mask={`url(#m${id})`} />
+      <circle cx={dot.cx} cy={dot.cy} r={dot.r} fill={accent} />
     </svg>
   );
 }
@@ -48,15 +60,8 @@ export function Logo({
 }) {
   const light = tone === "light";
   return (
-    <span className={cn("inline-flex items-center gap-3", className)}>
-      <span
-        className={cn(
-          "grid size-11 place-items-center rounded-full border transition-colors",
-          light ? "border-white/20 text-bone" : "border-ink/15 text-ink",
-        )}
-      >
-        <LogoMark className="size-7" />
-      </span>
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <LogoMark className={cn("size-10 shrink-0", light ? "text-bone" : "text-ink")} title="" />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
@@ -70,7 +75,7 @@ export function Logo({
           <span
             className={cn(
               "mt-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.22em]",
-              light ? "text-bone/60" : "text-muted",
+              light ? "text-brass-soft" : "text-brass",
             )}
           >
             Orthopaedic Surgeon
