@@ -6,7 +6,7 @@ import { useState } from "react";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { locations, site, specialties, whatsappLink } from "@/content/site";
+import { hospital, locations, site, specialties, whatsappLink } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 type Errors = Partial<Record<"name" | "phone" | "message", string>>;
@@ -125,17 +125,27 @@ export function Contact() {
                     </a>
                   </li>
                 )}
-                <li className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-white p-4">
-                  <span className="grid size-12 place-items-center rounded-xl bg-brass-soft text-brass">
-                    <MapPin className="size-5" aria-hidden />
-                  </span>
-                  <span>
-                    <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">
-                      Hospital
+                <li>
+                  <a
+                    href={hospital.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-white p-4 transition-shadow hover:shadow-soft"
+                  >
+                    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brass-soft text-brass">
+                      <MapPin className="size-5" aria-hidden />
                     </span>
-                    <span className="mt-0.5 block font-semibold text-ink">Malda Medical College &amp; Hospital</span>
-                    <span className="block text-sm text-muted">Dept. of Orthopaedics · Malda, West Bengal</span>
-                  </span>
+                    <span className="flex-1">
+                      <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">
+                        Hospital &amp; surgery
+                      </span>
+                      <span className="mt-0.5 block font-semibold text-ink">
+                        {hospital.name}, {hospital.town}
+                      </span>
+                      <span className="block text-sm text-muted">{hospital.role}</span>
+                    </span>
+                    <ArrowRight className="size-5 text-ink/30 transition-transform group-hover:translate-x-1 group-hover:text-pine" aria-hidden />
+                  </a>
                 </li>
               </ul>
             </Reveal>

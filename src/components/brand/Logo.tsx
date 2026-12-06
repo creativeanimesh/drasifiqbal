@@ -25,8 +25,9 @@ export function LogoMark({
       src={onDark ? "/brand/logo-mark.webp" : "/brand/logo-mark-light.webp"}
       alt={title}
       aria-hidden={title ? undefined : true}
-      width={512}
-      height={512}
+      width={96}
+      height={96}
+      sizes="48px"
       priority={priority}
       className={cn("object-contain", className)}
     />

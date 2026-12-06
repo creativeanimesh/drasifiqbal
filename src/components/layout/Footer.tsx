@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, YouTubeIcon } from "@/components/brand/WhatsAppIcon";
 import { Reveal } from "@/components/ui/Reveal";
-import { locations, navLinks, site, specialties, whatsappLink } from "@/content/site";
+import { hospital, locations, navLinks, site, specialties, whatsappLink } from "@/content/site";
 import { Year } from "./Year";
 
 export function Footer() {
@@ -116,7 +116,18 @@ export function Footer() {
                 </span>
               ))}
             </li>
+            <li>
+              Hospital:{" "}
+              <a href={hospital.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+                {hospital.name}, {hospital.town}
+              </a>
+            </li>
             <li>{site.region}</li>
+            <li>
+              <Link href="/bn" hrefLang="bn" lang="bn" className="font-semibold text-brass-soft transition-colors hover:text-white">
+                বাংলায় পড়ুন →
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

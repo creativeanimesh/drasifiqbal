@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope, Noto_Sans_Bengali, Noto_Serif_Bengali } from "next/font/google";
-import { FeedbackLayer } from "@/components/feedback/FeedbackLayer";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Navbar } from "@/components/layout/Navbar";
@@ -124,8 +123,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Footer />
           <MobileActionBar />
         </MotionProvider>
-        {/* Client review comments: preview deployments and local dev only */}
-        {process.env.VERCEL_ENV !== "production" && <FeedbackLayer />}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildStructuredData()).replace(/</g, "\\u003c") }}

@@ -147,14 +147,21 @@ export function Navbar() {
               })}
             </ul>
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap sm:gap-2">
               <LangSwitch />
               <a
                 href={`tel:${site.phone.tel}`}
-                className="hidden items-center gap-2 rounded-full px-3 py-2 text-[0.9rem] font-medium text-ink/80 transition-colors hover:text-pine xl:inline-flex"
+                className="hidden items-center gap-2 rounded-full px-3 py-2 text-[0.9rem] font-medium text-ink/80 transition-colors hover:text-pine 2xl:inline-flex"
               >
                 <Phone className="size-4" aria-hidden />
                 {site.phone.display}
+              </a>
+              <a
+                href={`tel:${site.phone.tel}`}
+                aria-label={isBn ? `কল করুন ${site.phone.display}` : `Call ${site.phone.display}`}
+                className="hidden size-10 place-items-center rounded-full bg-ink text-bone transition-colors hover:bg-pine md:grid lg:hidden"
+              >
+                <Phone className="size-4" aria-hidden />
               </a>
               <Link
                 href={bookHref}

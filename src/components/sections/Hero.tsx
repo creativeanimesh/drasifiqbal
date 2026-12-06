@@ -9,12 +9,6 @@ import { site } from "@/content/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const item = (delay: number) => ({
-  initial: { opacity: 0, y: 28 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.9, ease: EASE, delay },
-});
-
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -38,9 +32,7 @@ export function Hero() {
       <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         {/* Copy */}
         <div className="lg:col-span-7 lg:pr-6">
-          <motion.p
-            {...item(0.15)}
-            className="inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-white/60 py-1.5 pr-4 pl-1.5 text-[0.8rem] font-medium text-ink/80 backdrop-blur"
+          <p className="hero-fade [animation-delay:0ms] inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-white/60 py-1.5 pr-4 pl-1.5 text-[0.8rem] font-medium text-ink/80 backdrop-blur"
           >
             <span className="relative size-7 overflow-hidden rounded-full bg-sand ring-2 ring-white">
               <Image
@@ -53,35 +45,29 @@ export function Hero() {
             </span>
             {site.degreesShort}
             <span className="hidden sm:inline">· WBMC Reg. No. {site.wbmcRegistration}</span>
-          </motion.p>
+          </p>
 
           <h1 id="hero-heading" className="mt-7">
-            <motion.span
-              {...item(0.25)}
-              className="block text-[0.95rem] font-semibold tracking-[0.02em] text-pine"
+            <span className="hero-fade [animation-delay:60ms] block text-[0.95rem] font-semibold tracking-[0.02em] text-pine"
             >
               Dr. Asif Iqbal <span className="text-pine/50">—</span> {site.title}
               <span className="hidden sm:inline"> in Malda</span>
-            </motion.span>
-            <motion.span
-              {...item(0.35)}
-              className="mt-4 block font-display text-[2.85rem] leading-[1.02] font-light tracking-[-0.035em] text-ink text-balance sm:text-[3.9rem] lg:text-[4.6rem] xl:text-[5.1rem]"
+            </span>
+            <span className="hero-fade [animation-delay:120ms] mt-4 block font-display text-[2.85rem] leading-[1.02] font-light tracking-[-0.035em] text-ink text-balance sm:text-[3.9rem] lg:text-[4.6rem] xl:text-[5.1rem]"
             >
               Restoring movement, with{" "}
               <em className="font-normal text-pine italic">precision</em> &amp; care.
-            </motion.span>
+            </span>
           </h1>
 
-          <motion.p
-            {...item(0.5)}
-            className="mt-7 max-w-xl text-[1.08rem] leading-relaxed text-muted text-pretty sm:text-lg"
+          <p className="hero-fade [animation-delay:200ms] mt-7 max-w-xl text-[1.08rem] leading-relaxed text-muted text-pretty sm:text-lg"
           >
             Knee &amp; hip replacement, keyhole (arthroscopic) joint surgery, fracture and spine
             care — with surgery at DMR Mercy Hospital, Malda and weekly OPD chambers in Malda
             Town, Samsi and Chanchal.
-          </motion.p>
+          </p>
 
-          <motion.div {...item(0.62)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="hero-fade [animation-delay:260ms] mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <ButtonLink href="/contact" size="lg">
               Book an Appointment
               <ArrowRight
@@ -92,11 +78,9 @@ export function Hero() {
             <ButtonLink href="/treatments" variant="secondary" size="lg">
               Explore Treatments
             </ButtonLink>
-          </motion.div>
+          </div>
 
-          <motion.dl
-            {...item(0.75)}
-            className="mt-12 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-7 sm:grid-cols-3"
+          <dl className="hero-fade [animation-delay:320ms] mt-12 hidden max-w-2xl gap-x-6 gap-y-5 border-t border-ink/10 pt-7 sm:grid sm:grid-cols-3"
           >
             <div>
               <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted">
@@ -127,7 +111,7 @@ export function Hero() {
                 {site.languages.join(", ")}
               </dd>
             </div>
-          </motion.dl>
+          </dl>
         </div>
 
         {/* Portrait */}

@@ -5,14 +5,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { achievements, education, hospital, membership, pastExperience, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
-function Pending({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-dashed border-ink/25 px-2.5 py-0.5 text-[0.75rem] font-medium text-muted italic">
-      {children}
-    </span>
-  );
-}
-
 type Entry = {
   icon: React.ElementType;
   group: string;
@@ -27,7 +19,7 @@ const entries: Entry[] = [
     group: "Education",
     title: `${e.degree} — ${e.field}`,
     org: e.awardedBy,
-    meta: e.details ?? <Pending>Institution &amp; year to be updated</Pending>,
+    meta: e.details ?? undefined,
   })),
   {
     icon: BriefcaseMedical,
@@ -92,17 +84,15 @@ export function Experience() {
             })}
           </Stagger>
 
-          <Reveal delay={0.1}>
-            <div className="mt-12 flex flex-wrap items-center gap-3 rounded-2xl border border-ink/10 bg-paper p-5">
-              <Award className="size-5 text-brass" aria-hidden />
-              <span className="text-sm font-semibold text-ink">WBMC Registration No.</span>
-              {site.wbmcRegistration ? (
-                <span className="text-sm text-muted">{site.wbmcRegistration}</span>
-              ) : (
-                <Pending>To be updated</Pending>
-              )}
-            </div>
-          </Reveal>
+          {site.wbmcRegistration && (
+            <Reveal delay={0.1}>
+              <div className="mt-12 flex flex-wrap items-center gap-3 rounded-2xl border border-ink/10 bg-paper p-5">
+                <Award className="size-5 text-brass" aria-hidden />
+                <span className="text-sm font-semibold text-ink">West Bengal Medical Council Reg. No.</span>
+                <span className="text-sm font-semibold text-pine">{site.wbmcRegistration}</span>
+              </div>
+            </Reveal>
+          )}
 
           {achievements.length > 0 && (
             <Reveal delay={0.1}>
