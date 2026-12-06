@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     page("/", 1, ["/images/dr-asif-iqbal-white-coat.jpg", "/images/dr-asif-iqbal-studio-portrait.jpg"]),
+    { ...page("/bn", 0.9), alternates: { languages: { en: `${site.url}/`, bn: `${site.url}/bn` } } },
     page("/about", 0.9, ["/images/dr-asif-iqbal-studio-portrait.jpg", "/images/dr-asif-iqbal-hospital.jpg"]),
     page("/treatments", 0.9),
     ...specialties.map((s) => page(`/treatments/${s.slug}`, 0.8, [s.image])),

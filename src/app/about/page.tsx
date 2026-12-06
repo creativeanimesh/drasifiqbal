@@ -8,15 +8,15 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { affiliation, membership, site, specialties } from "@/content/site";
+import { hospital, membership, pastExperience, site, specialties } from "@/content/site";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 const path = "/about";
 const description =
-  "About Dr. Md Asif Iqbal, MBBS (WBUHS), MS Orthopaedics (Delhi): Consultant Orthopaedic Surgeon at Malda Medical College & Hospital, member of WBOA, specialising in trauma, arthroscopy, joint replacement and spine care.";
+  "About Dr. Md Asif Iqbal, MBBS (WBUHS), MS Orthopaedics (Delhi): Joint Replacement & Arthroscopic Surgeon, Consultant & Operating Surgeon at DMR Mercy Hospital, Malda. WBMC Reg. No. 79143. Member of WBOA.";
 
 export const metadata = pageMetadata({
-  title: "About Dr. Asif Iqbal — Orthopaedic Surgeon, Malda",
+  title: "About Dr. Asif Iqbal — Joint Replacement & Arthroscopic Surgeon, Malda",
   description,
   path,
 });
@@ -30,12 +30,12 @@ export default function AboutPage() {
         eyebrow="About the doctor"
         title={
           <>
-            {site.fullName}, <span className="italic text-pine">Orthopaedic Surgeon</span>
+            {site.fullName}, <span className="italic text-pine">Joint Replacement &amp; Arthroscopic Surgeon</span>
           </>
         }
-        intro={`${site.degrees}. ${site.title} attached to ${affiliation.institution}, consulting in Malda, Samsi and Chanchal.`}
+        intro={`${site.degrees}. ${site.title}, ${hospital.role} at ${hospital.name}, ${hospital.town}. WBMC Reg. No. ${site.wbmcRegistration}.`}
         image="/images/dr-asif-iqbal-studio-portrait.jpg"
-        imageAlt="Portrait of Dr. Md Asif Iqbal, Consultant Orthopaedic Surgeon"
+        imageAlt="Portrait of Dr. Md Asif Iqbal, Joint Replacement & Arthroscopic Surgeon"
       />
 
       <Credentials />
@@ -58,12 +58,15 @@ export default function AboutPage() {
               <div className="mt-7 space-y-5 text-[1.05rem] leading-relaxed text-muted text-pretty">
                 <p>
                   <strong className="font-semibold text-ink">{site.fullName}</strong> ({site.degreesShort}) is a
-                  Consultant Orthopaedic Surgeon attached to {affiliation.institution} as {affiliation.role} in the{" "}
-                  {affiliation.department}, and a member of the {membership.name} ({membership.short}).
+                  Joint Replacement &amp; Arthroscopic Surgeon. He works full-time as {hospital.role} at{" "}
+                  {hospital.name}, {hospital.town}, where he runs his orthopaedic OPD and operates. He is registered with the
+                  West Bengal Medical Council (Reg. No. {site.wbmcRegistration}) and is a member of the {membership.name} (
+                  {membership.short}).
                 </p>
                 <p>
                   He completed his MBBS from the West Bengal University of Health Sciences (WBUHS) and his post-graduate
-                  MS in Orthopaedics in Delhi. Specialising in{" "}
+                  MS in Orthopaedics in Delhi, followed by clinical experience in the {pastExperience.department} at{" "}
+                  {pastExperience.institution}. Specialising in{" "}
                   {specialties.map((s) => s.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}, he provides
                   evidence-based surgical and non-surgical orthopaedic treatment across Malda, Samsi and Chanchal.
                 </p>

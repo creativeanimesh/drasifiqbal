@@ -1,6 +1,6 @@
-# drasifiqbal.in — Dr. Asif Iqbal, Consultant Orthopaedic Surgeon
+# drasifiqbal.in — Dr. Asif Iqbal, Joint Replacement & Arthroscopic Surgeon
 
-Single-page portfolio website built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion and Lucide.
+Multi-page website (English + Bengali at `/bn`) built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion and Lucide.
 
 ```bash
 npm install
@@ -12,6 +12,8 @@ npm run build && npm start
 
 **All doctor information is in [`src/content/site.ts`](src/content/site.ts).** Every fact there comes from the doctor's profile sheet (`_source/data.pdf`). Nothing has been invented.
 
+Bengali text lives in [`src/content/bn.ts`](src/content/bn.ts) — keep it in step with `site.ts`. Hospital (DMR Mercy), chamber names and WBMC Reg. No. 79143 came from the client in Dec 2026.
+
 ### Details still to be supplied
 
 Each of these is `null` in `site.ts` and shows as a dashed "to be updated" tag on the site, or stays hidden until filled in:
@@ -20,12 +22,9 @@ Each of these is `null` in `site.ts` and shows as a dashed "to be updated" tag o
 | --- | --- | --- |
 | MS (Ortho) institution & year | `education[0].details` | "Institution & year to be updated" |
 | MBBS college & year | `education[1].details` | "Institution & year to be updated" |
-| WBMC registration number | `site.wbmcRegistration` | "To be updated" |
 | Email address | `site.email` | hidden until set |
 | Facebook / Instagram / YouTube | `site.social.*` | icon hidden until set (no dummy links) |
-| Samadhan Diagnostics days & timings | `chambers[4].days` / `.time` | "please call to confirm" |
 | Certifications, awards, fellowships | `achievements` | section hidden until entries are added |
-| Exact chamber addresses | `chambers[].mapQuery` | map links search by chamber name + town |
 
 The care-philosophy quote in the About section is written copy. Please have Dr. Iqbal approve or replace it.
 

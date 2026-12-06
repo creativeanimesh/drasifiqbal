@@ -2,7 +2,7 @@ import { Award, BriefcaseMedical, GraduationCap, ShieldCheck } from "lucide-reac
 import Image from "next/image";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { achievements, affiliation, education, membership, site } from "@/content/site";
+import { achievements, education, hospital, membership, pastExperience, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 function Pending({ children }: { children: React.ReactNode }) {
@@ -31,9 +31,15 @@ const entries: Entry[] = [
   })),
   {
     icon: BriefcaseMedical,
-    group: "Hospital experience",
-    title: affiliation.role,
-    org: `${affiliation.department}, ${affiliation.institution}`,
+    group: "Hospital practice",
+    title: `${hospital.role} — ${hospital.name}`,
+    org: hospital.summary,
+  },
+  {
+    icon: BriefcaseMedical,
+    group: "Hospital practice",
+    title: `Former clinical experience — ${pastExperience.institution}`,
+    org: pastExperience.department,
   },
   {
     icon: ShieldCheck,
@@ -56,7 +62,7 @@ export function Experience() {
                 Trained in Delhi. <span className="italic text-pine">Serving Malda.</span>
               </>
             }
-            intro="Post-graduate orthopaedic training combined with hands-on experience in the Department of Orthopaedics at a busy medical college hospital."
+            intro="Post-graduate orthopaedic training in Delhi, hands-on experience at a busy medical college hospital, and now a full-time surgical practice at DMR Mercy Hospital, Malda."
           />
 
           <Stagger as="ol" className="relative mt-12 space-y-0" stagger={0.08}>

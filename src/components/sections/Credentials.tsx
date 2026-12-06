@@ -1,11 +1,11 @@
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { affiliation, membership } from "@/content/site";
+import { hospital, membership, site } from "@/content/site";
 
 const items = [
   { k: "Post-graduation", v: "MS Orthopaedics", s: "Delhi" },
   { k: "Graduation", v: "MBBS", s: "WBUHS, West Bengal" },
-  { k: "Hospital", v: affiliation.institution, s: `${affiliation.role}, Orthopaedics` },
-  { k: "Membership", v: membership.short, s: membership.name },
+  { k: "Hospital", v: hospital.name, s: `${hospital.role}, ${hospital.town}` },
+  { k: "WBMC Reg. No.", v: site.wbmcRegistration ?? "—", s: `Member, ${membership.short}` },
 ];
 
 export function Credentials() {

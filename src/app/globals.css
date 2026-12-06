@@ -20,8 +20,8 @@
   --color-brass: #b3884f;
   --color-brass-soft: #f1e6d4;
 
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-noto-serif-bn), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-noto-bn), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -108,4 +108,10 @@ body {
   .hero-fade {
     animation: none;
   }
+}
+
+/* Bengali script: letter-spacing breaks conjuncts, so remove tracking inside lang="bn". */
+[lang="bn"],
+[lang="bn"] * {
+  letter-spacing: normal !important;
 }

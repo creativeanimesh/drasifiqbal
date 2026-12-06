@@ -1,51 +1,35 @@
-import { useId } from "react";
+import Image from "next/image";
+import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 /**
- * Concept A — "The Joint Line".
- * A bold A divided by one curved gap (the surface where two bones meet in a joint),
- * with a gold kneecap dot resting in the joint. Drawn on a 100×100 grid.
+ * Logo v2 (client-final, Dec 2026): white femur + gold spine + gold runner inside two gold rings.
+ * The primary mark has a white femur, so it is for dark backgrounds only.
+ * On light backgrounds use the "light" mark (same design, femur in navy).
+ * Source + print files: G Way client folder → dr-asif-iqbal/assets/logo/.
  */
-export const MARK_PATHS = {
-  outer: "M40.5 7 H59.5 L95 93 H5 Z",
-  counter: "M50 25 L28 93 H72 Z",
-  band: "M0 69 Q50 45 100 69 L100 86 Q50 63 0 86 Z",
-  joint: "M0 69 Q50 45 100 69",
-  dot: { cx: 50, cy: 50.5, r: 6.4, ring: 9.2 },
-};
-
 export function LogoMark({
   className,
   title = "Dr. Asif Iqbal logo",
-  accent = "var(--color-brass)",
+  onDark = false,
+  priority = false,
 }: {
   className?: string;
   title?: string;
-  accent?: string;
+  /** true = white-femur mark for navy/dark backgrounds; false = navy-femur mark for light backgrounds */
+  onDark?: boolean;
+  priority?: boolean;
 }) {
-  const id = useId().replace(/:/g, "");
-  const { outer, counter, band, joint, dot } = MARK_PATHS;
   return (
-    <svg
-      viewBox="0 0 100 100"
-      xmlns="http://www.w3.org/2000/svg"
-      role={title ? "img" : undefined}
-      aria-label={title || undefined}
+    <Image
+      src={onDark ? "/brand/logo-mark.webp" : "/brand/logo-mark-light.webp"}
+      alt={title}
       aria-hidden={title ? undefined : true}
-      className={className}
-    >
-      <defs>
-        <mask id={`m${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-          <rect width="100" height="100" fill="#fff" />
-          <path d={counter} fill="#000" />
-          <path d={band} fill="#fff" />
-          <path d={joint} fill="none" stroke="#000" strokeWidth={3.8} />
-          <circle cx={dot.cx} cy={dot.cy} r={dot.ring} fill="#000" />
-        </mask>
-      </defs>
-      <path d={outer} fill="currentColor" mask={`url(#m${id})`} />
-      <circle cx={dot.cx} cy={dot.cy} r={dot.r} fill={accent} />
-    </svg>
+      width={512}
+      height={512}
+      priority={priority}
+      className={cn("object-contain", className)}
+    />
   );
 }
 
@@ -53,15 +37,18 @@ export function Logo({
   className,
   tone = "dark",
   showTagline = true,
+  taglineClassName,
 }: {
   className?: string;
   tone?: "dark" | "light";
   showTagline?: boolean;
+  /** Extra classes for the tagline, e.g. to hide it at breakpoints where the header is crowded. */
+  taglineClassName?: string;
 }) {
   const light = tone === "light";
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className={cn("size-10 shrink-0", light ? "text-bone" : "text-ink")} title="" />
+      <LogoMark className="size-12 shrink-0" title="" onDark={light} priority={!light} />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
@@ -74,11 +61,12 @@ export function Logo({
         {showTagline && (
           <span
             className={cn(
-              "mt-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.22em]",
+              "mt-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.14em] whitespace-nowrap",
               light ? "text-brass-soft" : "text-brass",
+              taglineClassName,
             )}
           >
-            Orthopaedic Surgeon
+            {site.titleShort}
           </span>
         )}
       </span>

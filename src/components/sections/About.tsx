@@ -3,11 +3,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { affiliation, membership, site } from "@/content/site";
+import { hospital, membership, site } from "@/content/site";
 
 const highlights = [
   "MS Orthopaedics (Delhi) and MBBS (WBUHS)",
-  `${affiliation.role}, ${affiliation.department}, ${affiliation.institution}`,
+  `${hospital.role}, ${hospital.name}, ${hospital.town}`,
+  `WBMC Reg. No. ${site.wbmcRegistration}`,
   `Member, ${membership.name} (${membership.short})`,
   "Trauma, arthroscopy, arthroplasty and spine care",
 ];
@@ -61,8 +62,8 @@ export function About() {
             <div className="mt-7 space-y-5 text-[1.05rem] leading-relaxed text-muted text-pretty">
               <p>
                 <strong className="font-semibold text-ink">{site.fullName}</strong> ({site.degreesShort}) is a
-                Consultant Orthopaedic Surgeon attached to {affiliation.institution} and a member of the{" "}
-                {membership.name} ({membership.short}).
+                Joint Replacement &amp; Arthroscopic Surgeon and full-time {hospital.role} at {hospital.name},{" "}
+                {hospital.town}. He is a member of the {membership.name} ({membership.short}).
               </p>
               <p>
                 Specialising in trauma, arthroscopy, arthroplasty and spine care, he provides evidence-based

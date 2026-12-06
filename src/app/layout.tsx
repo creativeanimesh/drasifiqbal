@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Fraunces, Manrope, Noto_Sans_Bengali, Noto_Serif_Bengali } from "next/font/google";
 import { FeedbackLayer } from "@/components/feedback/FeedbackLayer";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
@@ -17,15 +17,31 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
+// Bengali glyphs for the /bn page and the language switch. Not preloaded: the browser
+// fetches them only when Bengali text is on the page (unicode-range).
+const notoSansBn = Noto_Sans_Bengali({
+  subsets: ["bengali"],
+  variable: "--font-noto-bn",
+  display: "swap",
+  preload: false,
+});
+
+const notoSerifBn = Noto_Serif_Bengali({
+  subsets: ["bengali"],
+  variable: "--font-noto-serif-bn",
+  display: "swap",
+  preload: false,
+});
+
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
   display: "swap",
 });
 
-const title = "Dr. Asif Iqbal — Orthopaedic Surgeon in Malda | Trauma, Arthroscopy, Joint Replacement & Spine";
+const title = "Dr. Asif Iqbal — Joint Replacement & Arthroscopic Surgeon in Malda | DMR Mercy Hospital";
 const description =
-  "Dr. Md Asif Iqbal, MBBS (WBUHS), MS Orthopaedics (Delhi), is a Consultant Orthopaedic Surgeon in Malda, West Bengal, specialising in trauma & fracture care, arthroscopy, arthroplasty and spine care. Chambers in Malda, Samsi and Chanchal.";
+  "Dr. Md Asif Iqbal, MBBS (WBUHS), MS Orthopaedics (Delhi), is a Joint Replacement & Arthroscopic Surgeon in Malda, West Bengal — Consultant & Operating Surgeon at DMR Mercy Hospital. Knee & hip replacement, arthroscopy, fracture and spine care. OPD chambers in Malda Town, Samsi and Chanchal.";
 
 export const metadata: Metadata = {
   generator: "G Way Agency — https://gwayagency.com",
@@ -56,9 +72,13 @@ export const metadata: Metadata = {
     "orthopaedic doctor Chanchal",
     "ACL surgery",
     "MS Orthopaedics",
+    "joint replacement surgeon Malda",
+    "arthroscopic surgeon Malda",
+    "DMR Mercy Hospital orthopaedic",
+    "হাড়ের ডাক্তার মালদা",
   ],
   category: "health",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { "en-IN": "/", "bn-IN": "/bn", "x-default": "/" } },
   formatDetection: { telephone: true },
   openGraph: {
     type: "profile",
@@ -90,7 +110,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable} ${notoSansBn.variable} ${notoSerifBn.variable}`}>
       <body className="min-h-dvh">
         <a
           href="#main"

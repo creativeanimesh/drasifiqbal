@@ -12,7 +12,9 @@ export const site = {
   url: "https://drasifiqbal.in",
   name: "Dr. Asif Iqbal",
   fullName: "Dr. Md Asif Iqbal",
-  title: "Consultant Orthopaedic Surgeon",
+  title: "Joint Replacement & Arthroscopic Surgeon",
+  /** Shorter form for tight spaces (logo tagline). */
+  titleShort: "Joint Replacement & Arthroscopy",
   degrees: "MBBS (WBUHS), MS Orthopaedics (Delhi)",
   degreesShort: "MBBS, MS (Ortho)",
   specialties: ["Trauma", "Arthroscopy", "Arthroplasty", "Spine"],
@@ -28,7 +30,8 @@ export const site = {
 
   /** Not provided yet — add when available. */
   email: PLACEHOLDER as string | null,
-  wbmcRegistration: PLACEHOLDER as string | null,
+  /** West Bengal Medical Council registration number (supplied by the client, Dec 2026). */
+  wbmcRegistration: "79143" as string | null,
 
   /** Social profiles — leave null to hide the icon (no dummy links). */
   social: {
@@ -38,8 +41,18 @@ export const site = {
   },
 } as const;
 
-export const affiliation = {
-  role: "Senior Resident / R.M.O.",
+/** Current hospital practice (supplied by the client, Dec 2026). */
+export const hospital = {
+  name: "DMR Mercy Hospital",
+  town: "Malda",
+  url: "https://dmrmercy.com",
+  role: "Consultant & Operating Surgeon",
+  summary: "Full-time orthopaedic OPD and operation theatre (OT) for planned and emergency surgery.",
+  features: ["Modular OT with C-arm guided surgery", "Knee & hip replacement, arthroscopy and spine surgery", "Cashless / TPA desk for admission"],
+};
+
+/** Earlier hospital experience. */
+export const pastExperience = {
   department: "Department of Orthopaedics",
   institution: "Malda Medical College & Hospital",
 };
@@ -105,7 +118,7 @@ export const specialties: Specialty[] = [
     focus: ["Complex fractures", "Polytrauma", "Peri-articular injuries", "Limb reconstruction"],
     seoTitle: "Fracture & Trauma Treatment in Malda",
     seoDescription:
-      "Fracture and trauma care by Dr. Asif Iqbal, Orthopaedic Surgeon in Malda: complex fractures, polytrauma, fractures near joints and post-traumatic limb reconstruction. Consultations in Malda, Samsi and Chanchal.",
+      "Fracture and trauma care by Dr. Asif Iqbal, Joint Replacement & Arthroscopic Surgeon in Malda: complex fractures, polytrauma, fractures near joints and post-traumatic limb reconstruction. Consultations in Malda, Samsi and Chanchal.",
     overview:
       "Broken bones and injuries from falls, road accidents or sports need the right treatment early, so the bone heals in the correct position and the limb regains its strength and movement. Dr. Asif Iqbal manages simple and complex fractures, injuries around joints, multiple injuries (polytrauma) and the after-effects of old injuries that did not heal well.",
     conditions: [
@@ -184,7 +197,7 @@ export const specialties: Specialty[] = [
     focus: ["Knee replacement", "Hip replacement", "Shoulder replacement", "Revision surgery"],
     seoTitle: "Knee, Hip & Shoulder Joint Replacement in Malda",
     seoDescription:
-      "Joint replacement (arthroplasty) by Dr. Asif Iqbal, Orthopaedic Surgeon in Malda, for advanced knee, hip and shoulder arthritis, including revision joint replacement.",
+      "Joint replacement (arthroplasty) by Dr. Asif Iqbal, Joint Replacement & Arthroscopic Surgeon in Malda, for advanced knee, hip and shoulder arthritis, including revision joint replacement.",
     overview:
       "When arthritis badly damages a joint, everyday activities like walking, climbing stairs or sleeping can become painful. Joint replacement (arthroplasty) replaces the worn joint surfaces with artificial components. Dr. Asif Iqbal performs primary and revision replacement for the knee, hip and shoulder.",
     conditions: [
@@ -258,10 +271,14 @@ export const specialtyBySlug = (slug: string) => specialties.find((s) => s.slug 
 export type Session = { days: string[]; time: string };
 
 /** Consultation locations: towns and their weekly OPD timings. */
+export type Chamber = { name: string; address: string };
+
 export type Location = {
   town: string;
   slug: string;
   sessions: Session[];
+  /** Chambers in this town (supplied by the client, Dec 2026). */
+  chambers: Chamber[];
 };
 
 export const locations: Location[] = [
@@ -269,6 +286,7 @@ export const locations: Location[] = [
     town: "Malda",
     slug: "malda",
     sessions: [{ days: ["Sun", "Tue", "Thu"], time: "5:00 PM – 8:00 PM" }],
+    chambers: [{ name: "Maa Tara Medicine (Roy Health Care)", address: "B.G. Road, Mokdumpur, Malda Town" }],
   },
   {
     town: "Samsi",
@@ -277,11 +295,18 @@ export const locations: Location[] = [
       { days: ["Mon", "Wed", "Fri"], time: "4:00 PM – 6:00 PM" },
       { days: ["Sun", "Tue", "Thu"], time: "2:00 PM – 4:00 PM" },
     ],
+    chambers: [
+      { name: "AMR Polyclinic & Pharmacy", address: "Beside Samsi Hospital, Samsi, Malda" },
+      { name: "Moti Pharmacy", address: "Main Market Area, Samsi, Malda" },
+    ],
   },
   {
     town: "Chanchal",
     slug: "chanchal",
     sessions: [{ days: ["Mon", "Wed", "Fri"], time: "2:00 PM – 4:00 PM" }],
+    chambers: [
+      { name: "Ara Pharmacy", address: "Behind Chanchal Sub-Divisional Hospital, beside MMC Nursing Home, Chanchal" },
+    ],
   },
 ];
 
@@ -298,7 +323,7 @@ export const navLinks = [
 /** General patient questions (site-wide FAQ page). */
 export const generalFaqs: FAQ[] = [
   { q: "How do I book an appointment with Dr. Asif Iqbal?", a: `Call or WhatsApp the appointment helpline on ${"+91 76999 68449"}. The team will help you choose a location and day. You can also send an enquiry from the contact page.` },
-  { q: "Where does Dr. Iqbal consult?", a: "Dr. Iqbal consults in Malda, Samsi and Chanchal every week. Days and timings for each location are listed on the Locations page." },
+  { q: "Where does Dr. Iqbal consult and operate?", a: "Dr. Iqbal is a full-time Consultant & Operating Surgeon at DMR Mercy Hospital, Malda, where planned and emergency surgeries are done. He also holds weekly OPD chambers in Malda Town, Samsi and Chanchal. Chamber names, days and timings are listed on the Locations page." },
   { q: "What are the consultation timings?", a: "Malda: Sunday, Tuesday and Thursday, 5:00 PM – 8:00 PM. Samsi: Monday, Wednesday and Friday, 4:00 PM – 6:00 PM, and Sunday, Tuesday and Thursday, 2:00 PM – 4:00 PM. Chanchal: Monday, Wednesday and Friday, 2:00 PM – 4:00 PM. Timings may change on holidays, so please call to confirm." },
   { q: "What should I bring to my first visit?", a: "Bring previous X-rays, MRI or CT scans and reports, discharge summaries if any, and a list of the medicines you take. Wear loose clothing so the affected joint or limb can be examined." },
   { q: "Which conditions does Dr. Iqbal treat?", a: "Fractures and injuries, sports injuries such as ACL, PCL and meniscus tears, knee, hip and shoulder arthritis needing joint replacement, and spine problems such as disc prolapse." },

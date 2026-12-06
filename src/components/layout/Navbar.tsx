@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { LangSwitch } from "@/components/layout/LangSwitch";
+import { bn } from "@/content/bn";
 import { locations, navLinks, site, specialties } from "@/content/site";
 import { cn } from "@/lib/cn";
 
@@ -33,6 +35,10 @@ export function Navbar() {
 
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isBn = pathname === "/bn" || pathname.startsWith("/bn/");
+  const links: readonly { href: string; label: string }[] = isBn ? bn.nav : navLinks;
+  const home = isBn ? { href: "/bn", label: "হোম" } : { href: "/", label: "Home" };
+  const bookHref = isBn ? "/bn#contact" : "/contact";
 
   // Close the mobile menu whenever the route changes.
   const [lastPath, setLastPath] = useState(pathname);
@@ -77,13 +83,13 @@ export function Navbar() {
               scrolled ? "h-[4.5rem]" : "h-20 lg:h-24",
             )}
           >
-            <Link href="/" aria-label="Dr. Asif Iqbal — home" onClick={() => setOpen(false)}>
-              <Logo />
+            <Link href={home.href} aria-label="Dr. Asif Iqbal — home" onClick={() => setOpen(false)}>
+              <Logo taglineClassName="hidden sm:block md:hidden xl:block" />
             </Link>
 
             <ul className="hidden items-center gap-0.5 md:flex lg:gap-1">
-              {navLinks.map((link) => {
-                const sub = SUBMENUS[link.href];
+              {links.map((link) => {
+                const sub = isBn ? undefined : SUBMENUS[link.href];
                 return (
                   <li key={link.href} className="group relative">
                     <Link
@@ -91,7 +97,7 @@ export function Navbar() {
                       aria-current={isActive(link.href) ? "page" : undefined}
                       aria-haspopup={sub ? "true" : undefined}
                       className={cn(
-                        "relative inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-[0.9rem] font-medium transition-colors lg:px-4 lg:text-[0.92rem]",
+                        "relative inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-[0.9rem] font-medium transition-colors lg:px-3.5 lg:text-[0.92rem]",
                         isActive(link.href) ? "text-ink" : "text-muted hover:text-ink",
                       )}
                     >
@@ -141,7 +147,8 @@ export function Navbar() {
               })}
             </ul>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <LangSwitch />
               <a
                 href={`tel:${site.phone.tel}`}
                 className="hidden items-center gap-2 rounded-full px-3 py-2 text-[0.9rem] font-medium text-ink/80 transition-colors hover:text-pine xl:inline-flex"
@@ -150,10 +157,10 @@ export function Navbar() {
                 {site.phone.display}
               </a>
               <Link
-                href="/contact"
+                href={bookHref}
                 className="group hidden h-11 items-center gap-2 rounded-full bg-ink pr-2 pl-5 text-[0.9rem] font-semibold text-bone transition-colors duration-300 hover:bg-pine sm:inline-flex md:hidden lg:inline-flex"
               >
-                Book Appointment
+                {isBn ? "অ্যাপয়েন্টমেন্ট" : "Book Appointment"}
                 <span className="grid size-7 place-items-center rounded-full bg-bone/10 transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight className="size-4" aria-hidden />
                 </span>
@@ -203,7 +210,7 @@ export function Navbar() {
                 variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.08 } } }}
                 className="flex flex-col"
               >
-                {[{ href: "/", label: "Home" }, ...navLinks].map((link, i) => (
+                {[home, ...links].map((link, i) => (
                   <motion.li
                     key={link.href}
                     variants={{
@@ -215,7 +222,7 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      aria-current={(link.href === "/" ? pathname === "/" : isActive(link.href)) ? "page" : undefined}
+                      aria-current={(link.href === home.href ? pathname === home.href : isActive(link.href)) ? "page" : undefined}
                       className="flex items-baseline justify-between py-4 font-display text-[2rem] tracking-[-0.02em] text-ink"
                     >
                       {link.label}
@@ -223,7 +230,7 @@ export function Navbar() {
                         0{i + 1}
                       </span>
                     </Link>
-                    {SUBMENUS[link.href] && (
+                    {!isBn && SUBMENUS[link.href] && (
                       <div className="-mt-1 flex flex-wrap gap-2 pb-4">
                         {SUBMENUS[link.href].map((item) => (
                           <Link
@@ -250,11 +257,11 @@ export function Navbar() {
                 className="mt-auto grid gap-3"
               >
                 <Link
-                  href="/contact"
+                  href={bookHref}
                   onClick={() => setOpen(false)}
                   className="flex h-14 items-center justify-center rounded-full bg-ink text-base font-semibold text-bone"
                 >
-                  Book an Appointment
+                  {isBn ? "অ্যাপয়েন্টমেন্ট নিন" : "Book an Appointment"}
                 </Link>
                 <a
                   href={`tel:${site.phone.tel}`}

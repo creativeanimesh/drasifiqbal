@@ -10,7 +10,7 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { locationBySlug, locations, site, specialties, whatsappLink } from "@/content/site";
+import { hospital, locationBySlug, locations, site, specialties, whatsappLink } from "@/content/site";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 const DAY_NAMES: Record<string, string> = {
@@ -67,7 +67,7 @@ async function LocationPageContent({ params }: { params: PageProps<"/locations/[
     url: `${site.url}${path}`,
     telephone: site.phone.tel,
     medicalSpecialty: "Orthopedic",
-    address: { "@type": "PostalAddress", addressLocality: l.town, addressRegion: "West Bengal", addressCountry: "IN" },
+    address: { "@type": "PostalAddress", streetAddress: l.chambers.map((c) => `${c.name}, ${c.address}`).join("; "), addressLocality: l.town, addressRegion: "West Bengal", addressCountry: "IN" },
     employee: { "@id": `${site.url}/#doctor` },
     openingHoursSpecification: l.sessions.map((s) => ({
       "@type": "OpeningHoursSpecification",
@@ -99,7 +99,7 @@ async function LocationPageContent({ params }: { params: PageProps<"/locations/[
             Orthopaedic doctor <span className="italic text-pine">in {l.town}.</span>
           </>
         }
-        intro={`Dr. Asif Iqbal, ${site.degreesShort}, Consultant Orthopaedic Surgeon, consults in ${l.town} every week for fractures, sports injuries, joint pain and spine problems.`}
+        intro={`Dr. Asif Iqbal, ${site.degreesShort}, ${site.title}, consults in ${l.town} every week for fractures, sports injuries, joint pain and spine problems.`}
         image="/images/dr-asif-iqbal-white-coat.jpg"
         imageAlt={`Dr. Asif Iqbal, orthopaedic doctor consulting in ${l.town}`}
       />
@@ -112,8 +112,7 @@ async function LocationPageContent({ params }: { params: PageProps<"/locations/[
               When Dr. Iqbal is in <span className="italic text-pine">{l.town}</span>
             </h2>
             <p className="mt-5 text-[1.02rem] leading-relaxed text-muted">
-              Call or WhatsApp before you travel. The exact chamber address is shared when you book, and timings may
-              change on holidays.
+              Call or WhatsApp before you travel. Timings may change on holidays.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
@@ -146,9 +145,21 @@ async function LocationPageContent({ params }: { params: PageProps<"/locations/[
                 </p>
               </StaggerItem>
             ))}
-            <StaggerItem className="flex items-start gap-3 rounded-[24px] border border-dashed border-ink/20 p-6 text-[0.97rem] text-muted">
-              <MapPin className="mt-0.5 size-5 shrink-0 text-brass" aria-hidden />
-              {l.town}, Malda district, West Bengal. Chamber details are confirmed when you call to book.
+            {l.chambers.map((c) => (
+              <StaggerItem key={c.name} className="flex items-start gap-3 rounded-[24px] border border-ink/10 p-6">
+                <MapPin className="mt-0.5 size-5 shrink-0 text-brass" aria-hidden />
+                <span>
+                  <span className="block font-semibold text-ink">{c.name}</span>
+                  <span className="block text-[0.95rem] text-muted">{c.address}</span>
+                </span>
+              </StaggerItem>
+            ))}
+            <StaggerItem className="rounded-[24px] border border-dashed border-ink/20 p-6 text-[0.95rem] text-muted">
+              Need surgery? Planned and emergency operations are done at{" "}
+              <a href={hospital.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline-offset-4 hover:underline">
+                {hospital.name}, {hospital.town}
+              </a>
+              , with follow-up back at your nearest chamber.
             </StaggerItem>
           </Stagger>
         </div>

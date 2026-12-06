@@ -1,11 +1,11 @@
 "use client";
 
-import { CalendarCheck, ClipboardList, Clock, FileText, MapPin, Phone, PhoneCall, Pill, Stethoscope, Timer } from "lucide-react";
+import { ArrowUpRight, Building2, CalendarCheck, Check, ClipboardList, Clock, FileText, MapPin, Phone, PhoneCall, Pill, Stethoscope, Store, Timer } from "lucide-react";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { locations, site } from "@/content/site";
+import { hospital, locations, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
@@ -57,7 +57,7 @@ export function PatientInfo() {
                 Locations &amp; <span className="italic text-pine">consultation timings.</span>
               </>
             }
-            intro="Dr. Iqbal consults in Malda, Samsi and Chanchal every week. Check the days below, then call or WhatsApp to book your visit."
+            intro="Surgery and full-time OPD at DMR Mercy Hospital, Malda, plus weekly OPD chambers in Malda Town, Samsi and Chanchal. Check the days below, then call or WhatsApp to book."
           />
           <Reveal delay={0.1} className="lg:col-span-5 lg:justify-self-end">
             <div className="rounded-2xl border border-ink/10 bg-paper p-5">
@@ -75,7 +75,47 @@ export function PatientInfo() {
           </Reveal>
         </div>
 
-        <Stagger as="ul" className="mt-14 grid gap-4 md:grid-cols-3" stagger={0.1}>
+        <Reveal className="mt-14">
+          <div className="grid gap-6 rounded-[28px] bg-ink p-7 text-bone sm:p-9 lg:grid-cols-12 lg:items-center lg:gap-10">
+            <div className="lg:col-span-7">
+              <p className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-brass-soft">
+                <Building2 className="size-4" aria-hidden /> Hospital · OPD &amp; operation theatre
+              </p>
+              <h3 className="mt-3 font-display text-[1.9rem] leading-tight tracking-[-0.01em] sm:text-[2.3rem]">
+                {hospital.name}, {hospital.town}
+              </h3>
+              <p className="mt-3 max-w-xl text-[1rem] leading-relaxed text-bone/70">
+                {hospital.role}. {hospital.summary} Patients seen at any chamber can be admitted here for surgery,
+                with follow-up back at their nearest chamber.
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {hospital.features.map((f) => (
+                  <li key={f} className="flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[0.82rem] text-bone/85">
+                    <Check className="size-3.5 text-brass-soft" aria-hidden /> {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
+              <a
+                href={`tel:${site.phone.tel}`}
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-bone px-6 text-sm font-semibold text-ink transition-colors hover:bg-white lg:w-auto"
+              >
+                <Phone className="size-4" aria-hidden /> Book OPD / surgery
+              </a>
+              <a
+                href={hospital.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-semibold text-bone transition-colors hover:border-white/50 lg:w-auto"
+              >
+                Visit dmrmercy.com <ArrowUpRight className="size-4" aria-hidden />
+              </a>
+            </div>
+          </div>
+        </Reveal>
+
+        <Stagger as="ul" className="mt-4 grid gap-4 md:grid-cols-3" stagger={0.1}>
           {locations.map((loc) => {
             const openToday = !!(today && loc.sessions.some((s) => s.days.includes(today)));
             return (
@@ -119,6 +159,18 @@ export function PatientInfo() {
                         <span className="font-semibold">{s.days.join(", ")}</span>
                         <span className="text-muted">· {s.time}</span>
                       </p>
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="mt-6 space-y-3 border-t border-ink/10 pt-5">
+                  {loc.chambers.map((c) => (
+                    <li key={c.name} className="flex gap-2.5">
+                      <Store className="mt-0.5 size-4 shrink-0 text-pine" aria-hidden />
+                      <span>
+                        <span className="block text-[0.93rem] font-semibold text-ink">{c.name}</span>
+                        <span className="block text-[0.85rem] text-muted">{c.address}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>

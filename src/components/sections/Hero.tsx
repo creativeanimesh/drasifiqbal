@@ -52,7 +52,7 @@ export function Hero() {
               />
             </span>
             {site.degreesShort}
-            <span className="hidden sm:inline">· {site.title}</span>
+            <span className="hidden sm:inline">· WBMC Reg. No. {site.wbmcRegistration}</span>
           </motion.p>
 
           <h1 id="hero-heading" className="mt-7">
@@ -60,7 +60,7 @@ export function Hero() {
               {...item(0.25)}
               className="block text-[0.95rem] font-semibold tracking-[0.02em] text-pine"
             >
-              Dr. Asif Iqbal <span className="text-pine/50">—</span> Orthopaedic Surgeon
+              Dr. Asif Iqbal <span className="text-pine/50">—</span> {site.title}
               <span className="hidden sm:inline"> in Malda</span>
             </motion.span>
             <motion.span
@@ -76,9 +76,9 @@ export function Hero() {
             {...item(0.5)}
             className="mt-7 max-w-xl text-[1.08rem] leading-relaxed text-muted text-pretty sm:text-lg"
           >
-            Evidence-based surgical and non-surgical orthopaedic care for fractures, sports
-            injuries, joint arthritis and spine conditions — close to home in Malda, Samsi and
-            Chanchal.
+            Knee &amp; hip replacement, keyhole (arthroscopic) joint surgery, fracture and spine
+            care — with surgery at DMR Mercy Hospital, Malda and weekly OPD chambers in Malda
+            Town, Samsi and Chanchal.
           </motion.p>
 
           <motion.div {...item(0.62)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -141,7 +141,7 @@ export function Hero() {
             <motion.div style={{ y: imgY }} className="absolute inset-[-4%_0_-4%_0]">
               <Image
                 src="/images/dr-asif-iqbal-white-coat.jpg"
-                alt="Dr. Asif Iqbal, Consultant Orthopaedic Surgeon in Malda, in his consultation room"
+                alt="Dr. Asif Iqbal, Joint Replacement & Arthroscopic Surgeon in Malda, in his consultation room"
                 fill
                 priority
                 fetchPriority="high"

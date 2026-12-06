@@ -7,9 +7,9 @@ import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 const path = "/locations";
 
 export const metadata = pageMetadata({
-  title: "Locations & OPD Timings — Malda, Samsi & Chanchal",
+  title: "Hospital, Chambers & OPD Timings — Malda, Samsi & Chanchal",
   description:
-    "Dr. Asif Iqbal's orthopaedic consultation days and timings in Malda (Sun, Tue, Thu 5–8 PM), Samsi and Chanchal. Call +91 76999 68449 to book.",
+    "Dr. Asif Iqbal's hospital (DMR Mercy Hospital, Malda) and OPD chambers in Malda Town, Samsi and Chanchal — chamber names, days and timings. Call +91 76999 68449 to book.",
   path,
 });
 

@@ -1,4 +1,4 @@
-import { affiliation, locations, education, membership, site, specialties } from "@/content/site";
+import { hospital, locations, education, membership, site, specialties } from "@/content/site";
 
 const DAY_MAP: Record<string, string> = {
   Sun: "Sunday",
@@ -59,8 +59,8 @@ export function buildStructuredData() {
         "@type": "WebSite",
         "@id": `${site.url}/#website`,
         url: site.url,
-        name: `${site.name} — Orthopaedic Surgeon`,
-        inLanguage: "en-IN",
+        name: `${site.name} — ${site.title}`,
+        inLanguage: ["en-IN", "bn-IN"],
       },
       {
         "@type": "Person",
@@ -81,9 +81,11 @@ export function buildStructuredData() {
           recognizedBy: { "@type": "Organization", name: e.awardedBy },
         })),
         memberOf: { "@type": "Organization", name: membership.name },
+        identifier: { "@type": "PropertyValue", propertyID: "WBMC Registration No.", value: site.wbmcRegistration },
         worksFor: {
           "@type": "Hospital",
-          name: affiliation.institution,
+          name: hospital.name,
+          url: hospital.url,
           address: {
             "@type": "PostalAddress",
             addressLocality: "Malda",
@@ -95,7 +97,7 @@ export function buildStructuredData() {
       {
         "@type": "Physician",
         "@id": practiceId,
-        name: `${site.name} — Orthopaedic Surgeon`,
+        name: `${site.name} — ${site.title}`,
         url: site.url,
         image: `${site.url}/images/dr-asif-iqbal-studio-portrait.jpg`,
         telephone: site.phone.tel,
