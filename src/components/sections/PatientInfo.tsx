@@ -115,7 +115,7 @@ export function PatientInfo() {
           </div>
         </Reveal>
 
-        <Stagger as="ul" className="mt-4 grid gap-4 md:grid-cols-3" stagger={0.1}>
+        <Stagger as="ul" className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4" stagger={0.1}>
           {locations.map((loc) => {
             const openToday = !!(today && loc.sessions.some((s) => s.days.includes(today)));
             return (
@@ -138,6 +138,15 @@ export function PatientInfo() {
                   )}
                 </div>
 
+                {loc.byCall && (
+                  <p className="mt-6 flex items-start gap-2 rounded-xl bg-bone p-3.5 text-[0.95rem] text-ink">
+                    <Clock className="mt-0.5 size-4 shrink-0 text-brass" aria-hidden />
+                    <span>
+                      <span className="block font-semibold">Timings vary</span>
+                      <span className="text-muted">Call to confirm before visiting.</span>
+                    </span>
+                  </p>
+                )}
                 <ul className="mt-6 space-y-5">
                   {loc.sessions.map((s) => (
                     <li key={s.days.join() + s.time}>

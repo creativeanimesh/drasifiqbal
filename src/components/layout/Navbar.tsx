@@ -19,7 +19,7 @@ const SUBMENUS: Record<string, { href: string; label: string; hint?: string }[]>
   "/locations": locations.map((l) => ({
     href: `/locations/${l.slug}`,
     label: l.town,
-    hint: l.sessions.map((x) => x.days.join(", ")).join(" · "),
+    hint: l.byCall ? "Call for timing" : l.sessions.map((x) => x.days.join(", ")).join(" · "),
   })),
 };
 

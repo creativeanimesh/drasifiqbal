@@ -279,7 +279,14 @@ export type Location = {
   sessions: Session[];
   /** Chambers in this town (supplied by the client, Dec 2026). */
   chambers: Chamber[];
+  /** District, for addresses. */
+  district: string;
+  /** No fixed weekly OPD: patients call to ask for the timing. */
+  byCall?: boolean;
 };
+
+/** Shown wherever a location has no fixed timings. */
+export const BY_CALL_TEXT = "Timings vary · call to confirm before visiting";
 
 export const locations: Location[] = [
   {
@@ -287,6 +294,7 @@ export const locations: Location[] = [
     slug: "malda",
     sessions: [{ days: ["Sun", "Tue", "Thu"], time: "5:00 PM – 8:00 PM" }],
     chambers: [{ name: "Maa Tara Medicine (Roy Health Care)", address: "B.G. Road, Mokdumpur, Malda Town" }],
+    district: "Malda",
   },
   {
     town: "Samsi",
@@ -299,6 +307,7 @@ export const locations: Location[] = [
       { name: "AMR Polyclinic & Pharmacy", address: "Beside Samsi Hospital, Samsi, Malda" },
       { name: "Moti Pharmacy", address: "Main Market Area, Samsi, Malda" },
     ],
+    district: "Malda",
   },
   {
     town: "Chanchal",
@@ -307,6 +316,15 @@ export const locations: Location[] = [
     chambers: [
       { name: "Ara Pharmacy", address: "Behind Chanchal Sub-Divisional Hospital, beside MMC Nursing Home, Chanchal" },
     ],
+    district: "Malda",
+  },
+  {
+    town: "Dhulian",
+    slug: "dhulian",
+    sessions: [],
+    chambers: [{ name: "Dhuliyan Nursing Home", address: "Dhulian, Murshidabad" }],
+    district: "Murshidabad",
+    byCall: true,
   },
 ];
 

@@ -22,11 +22,11 @@ export function About() {
           <Reveal className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-sand shadow-soft md:aspect-[16/11] lg:aspect-[4/5]">
               <Image
-                src="/images/dr-asif-iqbal-knee-consultation.jpg"
-                alt="Dr. Asif Iqbal explaining a knee joint model during a consultation"
+                src="/images/dr-asif-iqbal-white-coat.jpg"
+                alt="Dr. Asif Iqbal, orthopaedic surgeon, in his consultation room"
                 fill
                 sizes="(min-width: 1024px) 36vw, 100vw"
-                className="object-cover object-[50%_30%]"
+                className="object-cover object-[50%_22%]"
               />
             </div>
           </Reveal>

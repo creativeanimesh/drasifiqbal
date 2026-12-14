@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/locations/[slug]"
   if (!l) return {};
   return pageMetadata({
     title: `Orthopaedic Doctor in ${l.town} — Dr. Asif Iqbal`,
-    description: `Consult Dr. Asif Iqbal, MS Orthopaedics, in ${l.town}, Malda district. ${l.sessions
+    description: `Consult Dr. Asif Iqbal, MS Orthopaedics, in ${l.town}, ${l.district} district. ${l.byCall ? "Timings vary, please call to confirm before visiting" : l.sessions
       .map((s) => sessionText(s.days, s.time))
       .join("; ")}. Fractures, sports injuries, joint replacement and spine care. Call ${site.phone.display}.`,
     path: `/locations/${l.slug}`,
@@ -99,7 +99,7 @@ async function LocationPageContent({ params }: { params: PageProps<"/locations/[
             Orthopaedic doctor <span className="italic text-pine">in {l.town}.</span>
           </>
         }
-        intro={`Dr. Asif Iqbal, ${site.degreesShort}, ${site.title}, consults in ${l.town} every week for fractures, sports injuries, joint pain and spine problems.`}
+        intro={`Dr. Asif Iqbal, ${site.degreesShort}, ${site.title}, consults in ${l.town}${l.byCall ? "" : " every week"} for fractures, sports injuries, joint pain and spine problems.`}
         image="/images/dr-asif-iqbal-white-coat.jpg"
         imageAlt={`Dr. Asif Iqbal, orthopaedic doctor consulting in ${l.town}`}
       />
@@ -112,7 +112,7 @@ async function LocationPageContent({ params }: { params: PageProps<"/locations/[
               When Dr. Iqbal is in <span className="italic text-pine">{l.town}</span>
             </h2>
             <p className="mt-5 text-[1.02rem] leading-relaxed text-muted">
-              Call or WhatsApp before you travel. Timings may change on holidays.
+              Call or WhatsApp before you travel. {l.byCall ? "Timings here vary, so please ask for the day and time." : "Timings may change on holidays."}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
@@ -132,6 +132,17 @@ async function LocationPageContent({ params }: { params: PageProps<"/locations/[
             </div>
           </Reveal>
           <Stagger className="grid gap-4 lg:col-span-7">
+            {l.byCall && (
+              <StaggerItem className="rounded-[24px] border border-ink/10 bg-bone p-6 sm:p-7">
+                <p className="flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-brass">
+                  <CalendarDays className="size-4" aria-hidden /> OPD timing
+                </p>
+                <p className="mt-3 font-display text-[1.6rem] leading-tight text-ink">Timings vary</p>
+                <p className="mt-2 flex items-center gap-2 text-[1.05rem] text-muted">
+                  <Clock className="size-4 text-pine" aria-hidden /> Please call {site.phone.display} to confirm before visiting.
+                </p>
+              </StaggerItem>
+            )}
             {l.sessions.map((s) => (
               <StaggerItem key={s.days.join() + s.time} className="rounded-[24px] border border-ink/10 bg-bone p-6 sm:p-7">
                 <p className="flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-brass">

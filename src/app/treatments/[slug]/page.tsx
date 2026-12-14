@@ -10,7 +10,7 @@ import { FaqList } from "@/components/ui/FaqList";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { locations, site, specialties, specialtyBySlug } from "@/content/site";
+import { BY_CALL_TEXT, locations, site, specialties, specialtyBySlug } from "@/content/site";
 import { breadcrumbLd, faqLd, medicalPageLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -180,7 +180,7 @@ async function TreatmentPageContent({ params }: { params: PageProps<"/treatments
                         <span>
                           <span className="font-semibold">{l.town}</span>
                           <span className="block text-sm text-muted">
-                            {l.sessions.map((x) => `${x.days.join(", ")} · ${x.time}`).join(" | ")}
+                            {l.byCall ? BY_CALL_TEXT : l.sessions.map((x) => `${x.days.join(", ")} · ${x.time}`).join(" | ")}
                           </span>
                         </span>
                         <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />

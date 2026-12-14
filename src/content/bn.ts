@@ -81,6 +81,7 @@ export const bn = {
     malda: "মালদা টাউন",
     samsi: "সামসী",
     chanchal: "চাঁচল",
+    dhulian: "ধুলিয়ান",
   } as Record<string, string>,
 
   days: { Sun: "রবি", Mon: "সোম", Tue: "মঙ্গল", Wed: "বুধ", Thu: "বৃহস্পতি", Fri: "শুক্র", Sat: "শনি" } as Record<string, string>,
@@ -96,6 +97,7 @@ export const bn = {
     "AMR Polyclinic & Pharmacy": "সামসী হাসপাতালের পাশে, সামসী, মালদা",
     "Moti Pharmacy": "মেইন মার্কেট এলাকা, সামসী, মালদা",
     "Ara Pharmacy": "চাঁচল মহকুমা হাসপাতালের পিছনে, MMC নার্সিং হোমের পাশে, চাঁচল",
+    "Dhuliyan Nursing Home": "ধুলিয়ান, মুর্শিদাবাদ",
   } as Record<string, string>,
 
   hospital: {
@@ -142,6 +144,7 @@ export const bn = {
 /** Location data with Bengali labels, derived from the English source of truth. */
 export const bnLocations = locations.map((l) => ({
   slug: l.slug,
+  byCall: !!l.byCall,
   town: bn.towns[l.slug] ?? l.town,
   sessions: l.sessions.map((s) => ({
     days: s.days.map((d) => bn.days[d] ?? d).join(", "),

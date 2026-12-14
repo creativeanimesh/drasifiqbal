@@ -36,11 +36,11 @@ export function Hero() {
           >
             <span className="relative size-7 overflow-hidden rounded-full bg-sand ring-2 ring-white">
               <Image
-                src="/images/dr-asif-iqbal-white-coat.jpg"
+                src="/images/dr-asif-iqbal-knee-consultation.jpg"
                 alt=""
                 fill
                 sizes="28px"
-                className="object-cover object-[50%_18%] scale-[2.6] origin-[50%_18%]"
+                className="object-cover object-[50%_20%] scale-[2.6] origin-[50%_20%]"
               />
             </span>
             {site.degreesShort}
@@ -124,13 +124,13 @@ export function Hero() {
           >
             <motion.div style={{ y: imgY }} className="absolute inset-[-4%_0_-4%_0]">
               <Image
-                src="/images/dr-asif-iqbal-white-coat.jpg"
-                alt="Dr. Asif Iqbal, Joint Replacement & Arthroscopic Surgeon in Malda, in his consultation room"
+                src="/images/dr-asif-iqbal-knee-consultation.jpg"
+                alt="Dr. Asif Iqbal, Joint Replacement & Arthroscopic Surgeon in Malda, explaining a knee joint model in his consultation room"
                 fill
                 priority
                 fetchPriority="high"
                 sizes="(min-width: 1024px) 40vw, (min-width: 640px) 28rem, 90vw"
-                className="object-cover object-[50%_18%]"
+                className="object-cover object-[55%_20%]"
               />
             </motion.div>
             <div

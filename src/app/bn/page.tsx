@@ -212,12 +212,20 @@ export default function BengaliHome() {
             </div>
           </Reveal>
 
-          <Stagger as="ul" className="mt-4 grid gap-4 md:grid-cols-3">
+          <Stagger as="ul" className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {bnLocations.map((l) => (
               <StaggerItem as="li" key={l.slug} className="flex flex-col rounded-[24px] border border-ink/10 bg-paper p-6">
                 <h3 className="flex items-center gap-2 font-display text-[1.7rem] text-ink">
                   <MapPin className="size-5 text-brass" aria-hidden /> {l.town}
                 </h3>
+                {l.byCall && (
+                  <p className="mt-5 rounded-xl bg-bone p-3.5">
+                    <span className="block font-semibold text-ink">সময় নির্দিষ্ট নয়</span>
+                    <span className="mt-1 flex items-center gap-1.5 text-[0.95rem] text-muted">
+                      <Clock className="size-4 text-pine" aria-hidden /> আসার আগে ফোন করে সময় জেনে নিন
+                    </span>
+                  </p>
+                )}
                 <ul className="mt-5 space-y-3">
                   {l.sessions.map((s) => (
                     <li key={s.days + s.time} className="rounded-xl bg-bone p-3.5">
