@@ -16,7 +16,7 @@ const description =
   "About Dr. Md Asif Iqbal, MBBS (WBUHS), MS Orthopaedics (Delhi): Joint Replacement & Arthroscopic Surgeon, Consultant & Operating Surgeon at DMR Mercy Hospital, Malda. WBMC Reg. No. 79143. Member of WBOA.";
 
 export const metadata = pageMetadata({
-  title: "About Dr. Asif Iqbal — Joint Replacement & Arthroscopic Surgeon, Malda",
+  title: "About — Joint Replacement & Arthroscopic Surgeon, Malda",
   description,
   path,
 });

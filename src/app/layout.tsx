@@ -6,6 +6,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { site } from "@/content/site";
 import { buildStructuredData } from "@/lib/structured-data";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -123,6 +125,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Footer />
           <MobileActionBar />
         </MotionProvider>
+        <Analytics />
+        <SpeedInsights />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildStructuredData()).replace(/</g, "\\u003c") }}

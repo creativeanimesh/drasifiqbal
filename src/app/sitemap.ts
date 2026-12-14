@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locations, site, specialties } from "@/content/site";
 
-const LAST_MODIFIED = new Date("2026-11-30");
+const LAST_MODIFIED = new Date("2026-12-14");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number, images?: string[]) => ({
@@ -11,9 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
     ...(images ? { images: images.map((i) => `${site.url}${i}`) } : {}),
   });
+  const langs = { languages: { "en-IN": `${site.url}/`, "bn-IN": `${site.url}/bn`, "x-default": `${site.url}/` } };
   return [
-    page("/", 1, ["/images/dr-asif-iqbal-white-coat.jpg", "/images/dr-asif-iqbal-studio-portrait.jpg"]),
-    { ...page("/bn", 0.9), alternates: { languages: { en: `${site.url}/`, bn: `${site.url}/bn` } } },
+    { ...page("/", 1, ["/images/dr-asif-iqbal-white-coat.jpg", "/images/dr-asif-iqbal-studio-portrait.jpg"]), alternates: langs },
+    { ...page("/bn", 0.9), alternates: langs },
     page("/about", 0.9, ["/images/dr-asif-iqbal-studio-portrait.jpg", "/images/dr-asif-iqbal-hospital.jpg"]),
     page("/treatments", 0.9),
     ...specialties.map((s) => page(`/treatments/${s.slug}`, 0.8, [s.image])),
