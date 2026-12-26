@@ -20,6 +20,7 @@ export function GET() {
     `- Hospital: ${hospital.role}, ${hospital.name}, ${hospital.town} (${hospital.url}) — ${hospital.summary}`,
     `- Languages: ${site.languages.join(", ")}`,
     `- Appointments: call or WhatsApp ${site.phone.display}`,
+    `- Official profiles: Instagram ${site.social.instagram}, Facebook ${site.social.facebook}, Google Maps ${site.google.maps}`,
     "",
     "## Treatments",
     ...specialties.map((s) => `- [${s.title} (${s.kicker})](${u(`/treatments/${s.slug}`)}): ${s.description}`),

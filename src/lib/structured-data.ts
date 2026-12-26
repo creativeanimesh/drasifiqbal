@@ -24,6 +24,7 @@ function parseRange(range: string): [string, string] | null {
 
 /** Schema.org JSON-LD — built only from verified information in content/site.ts. */
 export function buildStructuredData() {
+  const profiles = [site.social.facebook, site.social.instagram, site.social.youtube].filter(Boolean);
   const personId = `${site.url}/#doctor`;
   const practiceId = `${site.url}/#practice`;
 
@@ -71,6 +72,7 @@ export function buildStructuredData() {
         alternateName: site.name,
         honorificPrefix: "Dr.",
         jobTitle: site.title,
+        sameAs: profiles,
         url: site.url,
         image: `${site.url}/images/dr-asif-iqbal-studio-portrait.jpg`,
         telephone: site.phone.tel,
@@ -106,6 +108,8 @@ export function buildStructuredData() {
         telephone: site.phone.tel,
         medicalSpecialty: "Orthopedic",
         founder: { "@id": personId },
+        sameAs: profiles,
+        hasMap: site.google.maps,
         availableService: specialties.map((s) => ({
           "@type": "MedicalProcedure",
           name: s.title,

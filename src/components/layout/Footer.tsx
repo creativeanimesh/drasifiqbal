@@ -1,7 +1,7 @@
 import { ArrowUpRight, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon, YouTubeIcon } from "@/components/brand/WhatsAppIcon";
+import { FacebookIcon, GoogleIcon, InstagramIcon, WhatsAppIcon, YouTubeIcon } from "@/components/brand/WhatsAppIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { hospital, locations, navLinks, site, specialties, whatsappLink } from "@/content/site";
 import { Year } from "./Year";
@@ -62,6 +62,14 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <a
+            href={site.google.review}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-4.5 text-[0.9rem] font-semibold text-bone/90 transition-colors hover:border-white/40 hover:text-white"
+          >
+            <GoogleIcon className="size-4.5" /> Review on Google
+          </a>
         </div>
 
         <nav aria-label="Footer" className="lg:col-span-2">

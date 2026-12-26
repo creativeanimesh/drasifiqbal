@@ -33,10 +33,19 @@ export const site = {
   /** West Bengal Medical Council registration number (supplied by the client, Dec 2026). */
   wbmcRegistration: "79143" as string | null,
 
+  /**
+   * Google Business Profile. `review` opens the "write a review" box directly.
+   * The printed QR card points to /review (redirect in next.config.ts), so never remove that path.
+   */
+  google: {
+    review: "https://search.google.com/local/writereview?placeid=ChIJAwrPDvv_-jkREewYzt-IhR8",
+    maps: "https://www.google.com/maps/place/?q=place_id:ChIJAwrPDvv_-jkREewYzt-IhR8",
+  },
+
   /** Social profiles — leave null to hide the icon (no dummy links). */
   social: {
-    facebook: PLACEHOLDER as string | null,
-    instagram: PLACEHOLDER as string | null,
+    facebook: "https://www.facebook.com/dr.md.asif.iqbal.ms.orthopedic" as string | null,
+    instagram: "https://www.instagram.com/drasifiq/" as string | null,
     youtube: PLACEHOLDER as string | null,
   },
 } as const;

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
+import { ProfileLinks } from "@/components/ui/ProfileLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuickActions } from "@/components/sections/QuickActions";
 import { SpecialtyArt } from "@/components/illustrations/SpecialtyArt";
@@ -327,6 +328,7 @@ export default function BengaliHome() {
                 <WhatsAppIcon className="size-4.5" /> হোয়াটসঅ্যাপে মেসেজ করুন
               </a>
             </div>
+            <ProfileLinks lang="bn" tone="dark" className="mt-5" />
           </div>
         </div>
       </section>

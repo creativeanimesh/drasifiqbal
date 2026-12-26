@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
+import { ProfileLinks } from "@/components/ui/ProfileLinks";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { hospital, locations, site, specialties, whatsappLink } from "@/content/site";
@@ -148,6 +149,7 @@ export function Contact() {
                   </a>
                 </li>
               </ul>
+              <ProfileLinks className="mt-5" />
             </Reveal>
           </div>
 
