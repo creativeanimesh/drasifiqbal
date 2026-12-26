@@ -22,5 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...locations.map((l) => page(`/locations/${l.slug}`, 0.8)),
     page("/faq", 0.6),
     page("/contact", 0.8),
+    page("/website-credit", 0.2),
   ];
 }

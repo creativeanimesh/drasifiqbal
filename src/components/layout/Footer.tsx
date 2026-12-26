@@ -154,7 +154,11 @@ export function Footer() {
             className="font-semibold text-bone/70 transition-colors hover:text-white"
           >
             G Way Agency
-          </a>
+          </a>{" "}
+          ·{" "}
+          <Link href="/website-credit" className="underline underline-offset-2 transition-colors hover:text-white">
+            About this website
+          </Link>
         </p>
       </div>
     </footer>
