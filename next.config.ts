@@ -1,13 +1,12 @@
 import type { NextConfig } from "next";
-import { site } from "./src/content/site";
 
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // Printed on the Google review QR card: keep this path working. Not permanent, so the target can change.
+  // The first version of the QR card pointed to /review: keep it working.
   async redirects() {
-    return [{ source: "/review", destination: site.google.review, permanent: false }];
+    return [{ source: "/review", destination: "/links", permanent: false }];
   },
   turbopack: {
     rules: {

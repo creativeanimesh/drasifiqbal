@@ -3,6 +3,7 @@ import { Fraunces, Manrope, Noto_Sans_Bengali, Noto_Serif_Bengali } from "next/f
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Navbar } from "@/components/layout/Navbar";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { site } from "@/content/site";
 import { buildStructuredData } from "@/lib/structured-data";
@@ -120,10 +121,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <MotionProvider>
-          <Navbar />
+          <SiteChrome>
+            <Navbar />
+          </SiteChrome>
           <main id="main">{children}</main>
-          <Footer />
-          <MobileActionBar />
+          <SiteChrome>
+            <Footer />
+            <MobileActionBar />
+          </SiteChrome>
         </MotionProvider>
         <Analytics />
         <SpeedInsights />

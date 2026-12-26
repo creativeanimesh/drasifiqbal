@@ -35,7 +35,7 @@ export const site = {
 
   /**
    * Google Business Profile. `review` opens the "write a review" box directly.
-   * The printed QR card points to /review (redirect in next.config.ts), so never remove that path.
+   * The printed QR card opens /links (src/app/links), so never remove that path.
    */
   google: {
     review: "https://search.google.com/local/writereview?placeid=ChIJAwrPDvv_-jkREewYzt-IhR8",
@@ -44,7 +44,7 @@ export const site = {
 
   /** Social profiles — leave null to hide the icon (no dummy links). */
   social: {
-    facebook: "https://www.facebook.com/dr.md.asif.iqbal.ms.orthopedic" as string | null,
+    facebook: "https://www.facebook.com/profile.php?id=61596892091234" as string | null,
     instagram: "https://www.instagram.com/drasifiq/" as string | null,
     youtube: PLACEHOLDER as string | null,
   },
